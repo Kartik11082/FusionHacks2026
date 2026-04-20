@@ -1,0 +1,49 @@
+.splash-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.splash-content {
+  text-align: center;
+}
+
+.splash-title {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 12vw, 120px);
+  color: var(--accent-green);
+  text-shadow: var(--glow-green);
+  letter-spacing: 0.1em;
+  margin-bottom: 20px;
+}
+
+.splash-tagline {
+  font-size: clamp(12px, 2vw, 18px);
+  color: var(--text-muted);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.splash-skip {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 8px 16px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.splash-skip:hover {
+  color: var(--text-primary);
+  border-color: var(--text-muted);
+}

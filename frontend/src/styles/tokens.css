@@ -1,0 +1,45 @@
+:root {
+  /* Backgrounds */
+  --bg:               #080C0E;
+  --surface:          #0D1517;
+  --surface-elevated: #131C1F;
+
+  /* Borders */
+  --border: #1E2D30;
+
+  /* Accents */
+  --accent-green: #00FF87;
+  --accent-amber: #FFB800;
+  --accent-red:   #FF4444;
+
+  /* Text */
+  --text-primary: #E8F5F0;
+  --text-muted:   #5A7A72;
+
+  /* Typography */
+  --font-display: 'DM Serif Display', serif;
+  --font-body:    'Space Grotesk', sans-serif;
+  --font-mono:    ui-monospace, 'Cascadia Code', monospace;
+
+  /* Glows */
+  --glow-green:        0 0 20px rgba(0, 255, 135, 0.3);
+  --glow-green-sm:     0 0 8px  rgba(0, 255, 135, 0.35);
+  --glow-green-strong: 0 0 30px rgba(0, 255, 135, 0.55);
+  --glow-amber:        0 0 20px rgba(255, 184, 0,   0.3);
+  --glow-red:          0 0 20px rgba(255, 68,  68,  0.3);
+
+  /* Layout */
+  --sidebar-width:    64px;
+  --topbar-height:    52px;
+  --statusbar-height: 28px;
+
+  /* Radius */
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  /* Transitions */
+  --t-fast: 120ms ease;
+  --t-base: 220ms ease;
+  --t-slow: 380ms ease;
+}

@@ -1,0 +1,182 @@
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--sidebar-width);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 200;
+  /* right-edge green bleed */
+  box-shadow: 1px 0 0 rgba(0, 255, 135, 0.06), 6px 0 18px rgba(0, 0, 0, 0.5);
+}
+
+/* ─── Logo mark ─────────────────────────────────────────────── */
+.sidebar-logo {
+  width: 100%;
+  height: var(--topbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.logo-mark {
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid var(--accent-green);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--accent-green);
+  box-shadow: var(--glow-green);
+  user-select: none;
+  transition: box-shadow var(--t-base);
+}
+
+.sidebar-logo:hover .logo-mark {
+  box-shadow: var(--glow-green-strong);
+}
+
+/* ─── Nav ───────────────────────────────────────────────────── */
+.sidebar-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 0;
+  gap: 4px;
+}
+
+.sidebar-footer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+/* ─── Nav button ────────────────────────────────────────────── */
+.nav-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  transition:
+    color      var(--t-base),
+    background var(--t-base),
+    filter     var(--t-base);
+}
+
+.nav-btn:hover {
+  color: var(--accent-green);
+  background: rgba(0, 255, 135, 0.06);
+  filter: drop-shadow(0 0 7px rgba(0, 255, 135, 0.45));
+}
+
+/* Active state */
+.nav-btn.active {
+  color: var(--accent-green);
+  filter: drop-shadow(0 0 6px rgba(0, 255, 135, 0.35));
+}
+
+/* Active left-rail indicator */
+.nav-btn.active::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 18px;
+  background: var(--accent-green);
+  border-radius: 0 2px 2px 0;
+  box-shadow: var(--glow-green-sm);
+}
+
+/* ─── Tooltip ───────────────────────────────────────────────── */
+.nav-btn::after {
+  content: attr(data-label);
+  position: absolute;
+  left: calc(100% + 11px);
+  top: 50%;
+  transform: translateY(-50%) translateX(-6px);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: 5px 11px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity   var(--t-base),
+    transform var(--t-base);
+  z-index: 300;
+}
+
+.nav-btn:hover::after {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* ─── Mobile Responsiveness ─────────────────────────────────── */
+@media (max-width: 768px) {
+  .sidebar {
+    inset: auto 0 0 0;
+    width: 100%;
+    height: 60px;
+    flex-direction: row;
+    border-right: none;
+    border-top: 1px solid var(--border);
+    padding: 0 20px;
+    box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.5);
+  }
+
+  .sidebar-logo {
+    display: none;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 0;
+    gap: 0;
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+
+  .nav-btn {
+    width: 50px;
+    height: 50px;
+  }
+
+  .nav-btn.active::before {
+    left: 50%;
+    top: -4px;
+    transform: translateX(-50%);
+    width: 18px;
+    height: 3px;
+    border-radius: 0 0 2px 2px;
+  }
+
+  .nav-btn::after {
+    display: none;
+  }
+}

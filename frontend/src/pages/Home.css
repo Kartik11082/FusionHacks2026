@@ -1,0 +1,327 @@
+/* ─── Page wrapper ───────────────────────────────────────────── */
+.home {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+/* ─── Loading state ─────────────────────────────────────────── */
+.home-loader {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  position: relative;
+  min-height: 80vh;
+}
+
+.loader-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--accent-green);
+  opacity: 0.15;
+  animation: ring-pulse 2s ease-in-out infinite;
+}
+
+.loader-ring:nth-child(1) { animation-delay: 0s;    }
+.loader-ring:nth-child(2) { animation-delay: 0.5s;  }
+.loader-ring:nth-child(3) { animation-delay: 1s;    }
+.loader-ring:nth-child(4) { animation-delay: 1.5s;  }
+
+.loader-text {
+  position: relative;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SECTION 1 — THE PULSE
+══════════════════════════════════════════════════════════════ */
+
+.pulse {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56vh;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Rings container — absolutely centered */
+.rings {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+}
+
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid;
+  opacity: 0.07;
+  animation: ring-pulse 3s ease-in-out infinite;
+}
+
+@keyframes ring-pulse {
+  0%, 100% { transform: scale(1);     opacity: 0.05; }
+  50%       { transform: scale(1.055); opacity: 0.14; }
+}
+
+/* Content */
+.pulse-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 52px 24px;
+}
+
+.pulse-eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.pulse-ci {
+  font-family: var(--font-display);
+  font-size: 120px;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.5s ease, text-shadow 0.5s ease;
+  /* prevent layout jump during count-up */
+  min-width: 3ch;
+}
+
+.pulse-unit {
+  font-size: 13px;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  margin-top: 2px;
+}
+
+.pulse-verdict {
+  font-size: 17px;
+  color: var(--text-primary);
+  letter-spacing: 0.03em;
+  margin-top: 2px;
+  transition: color 0.5s ease;
+}
+
+.pulse-verdict strong {
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Section label (shared)
+══════════════════════════════════════════════════════════════ */
+.sec-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SECTION 2 — THE BREAKDOWN
+══════════════════════════════════════════════════════════════ */
+
+.breakdown {
+  padding: 36px 44px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 1100px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Individual card */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent, var(--accent-green));
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--t-base), box-shadow var(--t-base), border-left-width var(--t-base);
+}
+
+.card:hover {
+  border-left-width: 6px;
+  transform: translateY(-4px);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.4),
+    0 0 0 1px var(--border);
+}
+
+/* ─── Error Component ────────────────────────────────────────── */
+.card-error {
+  background: rgba(255, 68, 68, 0.02);
+  border: 1px solid var(--accent-red);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 120px;
+  text-align: center;
+}
+
+.error-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent-red);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--accent-red);
+  animation: pulse-red 1.5s infinite;
+}
+
+@keyframes pulse-red {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+.error-text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--accent-red);
+  text-transform: uppercase;
+}
+
+.card-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.card-num {
+  font-family: var(--font-display);
+  font-size: 44px;
+  line-height: 1;
+  color: var(--text-primary);
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  transition: text-shadow 0.4s;
+}
+
+.card-num.green { color: var(--accent-green); text-shadow: var(--glow-green); }
+.card-num.amber { color: var(--accent-amber); text-shadow: var(--glow-amber); }
+.card-num.red   { color: var(--accent-red);   text-shadow: var(--glow-red);   }
+
+.card-unit {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.card-source {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.45;
+  margin-top: auto;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SECTION 3 — THE LAST 24 HOURS
+══════════════════════════════════════════════════════════════ */
+
+.chart-section {
+  padding: 36px 44px 48px;
+  flex: 1;
+}
+
+.chart-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.chart-head .sec-label { margin-bottom: 0; }
+
+.chart-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+  margin-bottom: 20px;
+}
+
+.chart-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px 12px 10px;
+}
+
+/* ─── Recharts overrides ─────────────────────────────────────── */
+.recharts-tooltip-wrapper { outline: none; }
+
+/* ─── Custom tooltip ──────────────────────────────────────────── */
+.chart-tip {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+.ct-time {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.ct-val {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-green);
+  margin-bottom: 2px;
+}
+
+.ct-src {
+  font-size: 11px;
+  color: var(--text-muted);
+}
